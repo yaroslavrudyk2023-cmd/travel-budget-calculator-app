@@ -142,6 +142,16 @@
   color: var(--accent-dark);
 }
 
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.export-actions .btn {
+  flex: 1 1 200px;
+}
+
 .btn--export:hover {
   background: var(--accent);
   border-color: var(--accent);
