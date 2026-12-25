@@ -2,31 +2,30 @@
 
 ## Product intent & audience
 
-- Educational lab assignment ("лабораторна робота №2"): interactive Vite + React app with three tasks shown as tabs, replacing the earlier student-card project.
-- Audience: student submitting coursework (archive without `node_modules` or repo link, e.g. Moodle).
-- Tasks: (1) medical check-up — BMI, weight assessment, pulse evaluation; (2) count divisors of a number for values 1–100; (3) Kyiv enterprises — search, average production volume, count of enterprises above a threshold.
-- Editable input data with results and formulas updating immediately.
+- Educational React lab project ("student-card"): a single styled student card component built with Vite + React.
+- Audience: student completing a coursework assignment; deliverable is a project archive (no `node_modules`) or repo link for Moodle submission.
+- Scope is static display only — no buttons or interactivity required by the assignment.
 
 ## Brand personality & voice
 
-- Simple, clean, academic tone; Ukrainian-language UI labels and content.
+- Simple, clean, academic tone; Ukrainian-language content (student name, group name, description, hobbies).
 
 ## Visual design & UX direction
 
-- Spreadsheet-like styling for the educational screen; tab-based navigation between the three tasks.
-- Responsive layout for both desktop and mobile.
-- Empty pulse field styled neutrally so it doesn't trigger a false warning.
+- Card design: white background, inner padding, rounded corners, subtle shadow.
+- Card background and heading color set via CSS classes (`className`), styles live in `src/App.css`.
+- Page uses a neutral background distinct from the white card for contrast.
+- Current sample content: name "Олена Коваль", group "ІПЗ-21"; description and hobbies list (books, travel, photography, board games) are placeholder-like personal data.
 
 ## Decisions, constraints & rationale
 
-- Stack: Vite + React (`vite-react` template); run locally via `npm run dev`.
-- Previous budget-calculator scaffold was replaced; old student-card component/content removed.
-- Each task lives on its own tab; results computed reactively from editable inputs — no backend.
-- Verification workflow: type check, lint/style check, and production build all pass before considering work done.
-- Page title updated to reflect the lab assignment.
+- Stack: Vite + React (vite-react template), run locally via `npm run dev`.
+- Structure: `StudentCard.jsx` in `src/` exports a function component (PascalCase) rendered inside `App`; demo content was removed from `App.jsx`, and starter styles cleared from `App.css`/`index.css`.
+- Component data (name, group) stored in local `const` variables and injected into JSX via curly braces — mirrors the assignment's teaching goal.
+- No routing, state, or interactivity by design.
+- Assignment requires heading with name, group paragraph, self-description paragraph, and a `<ul>`/`<li>` hobbies list, all wrapped in a single root tag.
 
 ## Open questions & assumptions
 
-- Exact grading requirements of the lab are assumed to be satisfied by the three tasks as implemented; no formal spec was provided.
-- Whether the instructor expects separate files per task or a single screen is unresolved.
-- Content values (medical metrics, enterprises data) are sample inputs, editable by the user.
+- Real student data (actual name, group, bio, hobbies) may need to be replaced before submission; current values are sample content.
+- Exact card styling (colors beyond white bg / heading color, fonts, page background) is left to the implementer within the assignment's stated requirements.
