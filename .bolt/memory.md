@@ -2,30 +2,31 @@
 
 ## Product intent & audience
 
-- Educational React lab project ("student-card"): a single styled student card component built with Vite + React.
-- Audience: student completing a coursework assignment; deliverable is a project archive (no `node_modules`) or repo link for Moodle submission.
-- Scope is static display only — no buttons or interactivity required by the assignment.
+- Educational Ukrainian-language React lab project (Vite + React) for coursework submission via Moodle (archive without `node_modules` or repo link).
+- App evolved from a simple student card into a trip budget tracker: budget summary panel, expenses table with name, category, unit price, quantity, total cost; category filtering of expenses.
+- Added PDF export of lab results: button "Експортувати звіт у PDF" generates a formatted report (title, generation date, trip name, total budget, budget summary, expenses table) via jsPDF.
 
 ## Brand personality & voice
 
-- Simple, clean, academic tone; Ukrainian-language content (student name, group name, description, hobbies).
+- Simple, clean, academic tone; all UI content and report text in Ukrainian.
 
 ## Visual design & UX direction
 
-- Card design: white background, inner padding, rounded corners, subtle shadow.
-- Card background and heading color set via CSS classes (`className`), styles live in `src/App.css`.
-- Page uses a neutral background distinct from the white card for contrast.
-- Current sample content: name "Олена Коваль", group "ІПЗ-21"; description and hobbies list (books, travel, photography, board games) are placeholder-like personal data.
+- Card/panel design: white background, inner padding, rounded corners, subtle shadow on a neutral contrasting page background.
+- Export button styled as a secondary action, placed under the budget summary panel.
+- PDF report: styled header row, alternating row shading, totals row; over-budget amount and warning line shown in red.
+- Styles live in `src/App.css`/`index.css`; background and heading colors applied via `className`.
 
 ## Decisions, constraints & rationale
 
-- Stack: Vite + React (vite-react template), run locally via `npm run dev`.
-- Structure: `StudentCard.jsx` in `src/` exports a function component (PascalCase) rendered inside `App`; demo content was removed from `App.jsx`, and starter styles cleared from `App.css`/`index.css`.
-- Component data (name, group) stored in local `const` variables and injected into JSX via curly braces — mirrors the assignment's teaching goal.
-- No routing, state, or interactivity by design.
-- Assignment requires heading with name, group paragraph, self-description paragraph, and a `<ul>`/`<li>` hobbies list, all wrapped in a single root tag.
+- Stack: Vite + React template, run via `npm run dev`.
+- PDF generation uses jsPDF with native text (not image snapshots); `html2canvas` was removed as unused — it's only bundled indirectly by jsPDF.
+- Export respects the active category filter: filtered table includes an explanatory note, while budget summary always reflects all expenses.
+- PDF filename derived from trip name (e.g. `zvit-...-.pdf`).
+- Earlier structure: `StudentCard.jsx` function component rendered in `App`; demo starter content removed; component data held in local `const`s injected into JSX.
 
 ## Open questions & assumptions
 
-- Real student data (actual name, group, bio, hobbies) may need to be replaced before submission; current values are sample content.
-- Exact card styling (colors beyond white bg / heading color, fonts, page background) is left to the implementer within the assignment's stated requirements.
+- Sample personal data (name "Олена Коваль", group "ІПЗ-21") and trip/expenses data may need replacing with real values before submission.
+- Exact colors, fonts, and page background remain within implementer's discretion per assignment requirements.
+- PDF export button is untested interactively (only build-verified); user should confirm output formatting in preview.

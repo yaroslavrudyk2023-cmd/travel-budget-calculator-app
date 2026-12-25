@@ -136,6 +136,18 @@
   border-color: var(--accent-dark);
 }
 
+.btn--export {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.btn--export:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
 .btn--danger {
   background: var(--danger-light);
   border-color: #fca5a5;

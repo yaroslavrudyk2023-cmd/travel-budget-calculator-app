@@ -4,6 +4,7 @@ import ExpenseForm from './ExpenseForm';
 import ExpenseList from './ExpenseList';
 import BudgetSummary from './BudgetSummary';
 import { loadTrip, saveTrip } from './storage';
+import { exportTripToPdf } from './exportPdf';
 import type { Category, Expense } from './types';
 import './App.css';
 
@@ -76,6 +77,21 @@ function App() {
             balance={balance}
             usedPercent={usedPercent}
           />
+          <button
+            type="button"
+            className="btn btn--export"
+            onClick={() =>
+              exportTripToPdf({
+                trip,
+                totalExpenses,
+                balance,
+                usedPercent,
+                filter,
+              })
+            }
+          >
+            Експортувати звіт у PDF
+          </button>
         </div>
 
         <div className="page__column">
